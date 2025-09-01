@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6MMNMNFPRL"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6MMNMNFPRL');
+    </script>
+    <title>台牌番表 - 餐廳式計算器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 標題區域 -->
+    <div class="header">
+        <h1>🀄 台牌番數計算器TESTING</h1>
+        <p class="subtitle">餐廳菜單式選擇，輕鬆計算番數</p>
+    </div>
+
+    <div class="container">
+        <!-- 左側：菜單區域 -->
+        <div class="menu-section">
+            <!-- 基礎牌組 -->
+            <div class="category-card">
+                <div class="category-header green-header">
+                    <h2>基礎牌組 (1-20番)</h2>
+                </div>
+                <div class="hands-grid">
+                    <div class="hand-item" data-hand='{"id":1,"name":"無字","points":1,"canRepeat":false,"description":"牌組中不含東南西北風牌"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>無字</h3>
+                                <span class="points-badge green">1 番</span>
+                            </div>
+                            <p class="hand-description">牌組中不含東南西北風牌</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":2,"name":"無花","points":1,"canRepeat":false,"description":"牌組中不含春夏秋冬、梅蘭菊竹花牌"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>無花</h3>
+                                <span class="points-badge green">1 番</span>
+                            </div>
+                            <p class="hand-description">牌組中不含春夏秋冬、梅蘭菊竹花牌</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":3,"name":"自摸","points":1,"canRepeat":false,"description":"最後一張牌由自己摸取"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>自摸</h3>
+                                <span class="points-badge green">1 番</span>
+                            </div>
+                            <p class="hand-description">最後一張牌由自己摸取</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":4,"name":"役牌","points":1,"canRepeat":true,"description":"東南西北中發白的任一刻子"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>役牌</h3>
+                                <span class="points-badge green">1 番</span>
+                                <span class="repeat-badge">可重複</span>
+                            </div>
+                            <p class="hand-description">東南西北中發白的任一刻子</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":5,"name":"門清","points":5,"canRepeat":false,"description":"無上/碰/明槓。門摸+3番"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>門清</h3>
+                                <span class="points-badge green">5 番</span>
+                            </div>
+                            <p class="hand-description">無上/碰/明槓。門摸+3番</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":6,"name":"平糊","points":5,"canRepeat":false,"description":"基本的平和牌組"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>平糊</h3>
+                                <span class="points-badge green">5 番</span>
+                            </div>
+                            <p class="hand-description">基本的平和牌組</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":7,"name":"斷么","points":5,"canRepeat":false,"description":"牌組中不含1、9號牌和字牌"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>斷么</h3>
+                                <span class="points-badge green">5 番</span>
+                            </div>
+                            <p class="hand-description">牌組中不含1、9號牌和字牌</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":8,"name":"缺一門","points":8,"canRepeat":false,"description":"萬、筒、索三門中缺少其中一門"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>缺一門</h3>
+                                <span class="points-badge green">8 番</span>
+                            </div>
+                            <p class="hand-description">萬、筒、索三門中缺少其中一門</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中級牌組 -->
+            <div class="category-card">
+                <div class="category-header yellow-header">
+                    <h2>中級牌組 (21-39番)</h2>
+                </div>
+                <div class="hands-grid">
+                    <div class="hand-item" data-hand='{"id":9,"name":"全求人","points":25,"canRepeat":false,"description":"全部牌組均有碰/上/明槓牌"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>全求人</h3>
+                                <span class="points-badge yellow">25 番</span>
+                            </div>
+                            <p class="hand-description">全部牌組均有碰/上/明槓牌</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":10,"name":"小三元","points":30,"canRepeat":false,"description":"有兩組箭牌刻子加一對箭牌將眼"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>小三元</h3>
+                                <span class="points-badge yellow">30 番</span>
+                            </div>
+                            <p class="hand-description">有兩組箭牌刻子加一對箭牌將眼</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":11,"name":"對對糊","points":30,"canRepeat":false,"description":"全部由刻子組成的牌組"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>對對糊</h3>
+                                <span class="points-badge yellow">30 番</span>
+                            </div>
+                            <p class="hand-description">全部由刻子組成的牌組</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":12,"name":"雞糊","points":30,"canRepeat":false,"description":"只要用字做眼，無碰字無獨獨對碰"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>雞糊</h3>
+                                <span class="points-badge yellow">30 番</span>
+                            </div>
+                            <p class="hand-description">只要用字做眼，無碰字無獨獨對碰</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 高級牌組 -->
+            <div class="category-card">
+                <div class="category-header orange-header">
+                    <h2>高級牌組 (40-79番)</h2>
+                </div>
+                <div class="hands-grid">
+                    <div class="hand-item" data-hand='{"id":13,"name":"大三風","points":40,"canRepeat":false,"description":"有三組風牌刻子"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>大三風</h3>
+                                <span class="points-badge orange">40 番</span>
+                            </div>
+                            <p class="hand-description">有三組風牌刻子</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":14,"name":"混一色","points":40,"canRepeat":false,"description":"由一種花色加字牌組成的牌組"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>混一色</h3>
+                                <span class="points-badge orange">40 番</span>
+                            </div>
+                            <p class="hand-description">由一種花色加字牌組成的牌組</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":15,"name":"大三元","points":50,"canRepeat":false,"description":"有三組箭牌刻子（中發白）"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>大三元</h3>
+                                <span class="points-badge orange">50 番</span>
+                            </div>
+                            <p class="hand-description">有三組箭牌刻子（中發白）</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":16,"name":"嚦咕","points":50,"canRepeat":false,"description":"七對子加一刻的牌型"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>嚦咕</h3>
+                                <span class="points-badge orange">50 番</span>
+                            </div>
+                            <p class="hand-description">七對子加一刻的牌型</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 極高級牌組 -->
+            <div class="category-card">
+                <div class="category-header red-header">
+                    <h2>極高級牌組 (80-130番)</h2>
+                </div>
+                <div class="hands-grid">
+                    <div class="hand-item" data-hand='{"id":17,"name":"小四喜","points":80,"canRepeat":false,"description":"有三組風牌刻子加一對風牌將眼"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>小四喜</h3>
+                                <span class="points-badge red">80 番</span>
+                            </div>
+                            <p class="hand-description">有三組風牌刻子加一對風牌將眼</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":18,"name":"清一色","points":100,"canRepeat":false,"description":"由同一種花色組成的牌組"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>清一色</h3>
+                                <span class="points-badge red">100 番</span>
+                            </div>
+                            <p class="hand-description">由同一種花色組成的牌組</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":19,"name":"大四喜","points":100,"canRepeat":false,"description":"有四組風牌刻子"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>大四喜</h3>
+                                <span class="points-badge red">100 番</span>
+                            </div>
+                            <p class="hand-description">有四組風牌刻子</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":20,"name":"天糊","points":120,"canRepeat":false,"description":"莊家補花後即自摸"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>天糊</h3>
+                                <span class="points-badge red">120 番</span>
+                            </div>
+                            <p class="hand-description">莊家補花後即自摸</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 極限牌組 -->
+            <div class="category-card">
+                <div class="category-header dark-red-header">
+                    <h2>極限牌組 (131+番)</h2>
+                </div>
+                <div class="hands-grid">
+                    <div class="hand-item" data-hand='{"id":21,"name":"字一色","points":240,"canRepeat":false,"description":"全部由字牌組成"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>字一色</h3>
+                                <span class="points-badge dark-red">240 番</span>
+                            </div>
+                            <p class="hand-description">全部由字牌組成</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":22,"name":"清么","points":240,"canRepeat":false,"description":"全部由1、9組成的對對糊"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>清么</h3>
+                                <span class="points-badge dark-red">240 番</span>
+                            </div>
+                            <p class="hand-description">全部由1、9組成的對對糊</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+
+                    <div class="hand-item" data-hand='{"id":23,"name":"坎坎糊","points":270,"canRepeat":false,"description":"門清五暗對對糊"}'>
+                        <div class="hand-content">
+                            <div class="hand-header">
+                                <h3>坎坎糊</h3>
+                                <span class="points-badge dark-red">270 番</span>
+                            </div>
+                            <p class="hand-description">門清五暗對對糊</p>
+                        </div>
+                        <div class="add-button">
+                            <span class="plus-icon">+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右側：計算器區域 -->
+        <div class="calculator-section">
+            <div class="calculator-card">
+                <div class="calculator-header">
+                    <h2>🧮 計算結果</h2>
+                    <div id="total-items" class="total-items">0 個項目</div>
+                </div>
+                
+                <div class="calculator-content">
+                    <div id="empty-state" class="empty-state">
+                        <div class="empty-icon">🧮</div>
+                        <p>還沒選擇任何牌組</p>
+                        <small>點擊左側牌組開始計算</small>
+                    </div>
+                    
+                    <div id="selected-hands" class="selected-hands" style="display: none;"></div>
+                    
+                    <div id="calculator-footer" class="calculator-footer" style="display: none;">
+                        <div class="total-result">
+                            <span>總計番數：</span>
+                            <div class="total-with-cat">
+                                <div class="cat-container">
+                                    <div id="cat-face" class="cat-face happy">😸</div>
+                                    <div id="cat-tooltip" class="cat-tooltip">我很開心！</div>
+                                </div>
+                                <span id="total-points" class="total-points">0</span>
+                            </div>
+                        </div>
+                        <button id="clear-all" class="clear-button">清除全部</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

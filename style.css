@@ -1,0 +1,710 @@
+/* style.css - 添加貓咪表情功能 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft JhengHei', 'PingFang TC', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 標題區域 */
+.header {
+    text-align: center;
+    padding: 40px 20px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+/* 主容器 */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+    align-items: start;
+}
+
+/* 菜單區域 */
+.menu-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* 分類卡片 */
+.category-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* 分類標題 */
+.category-header {
+    padding: 20px 25px;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+.category-header h2 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.green-header {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.yellow-header {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.orange-header {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+}
+
+.red-header {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.dark-red-header {
+    background: linear-gradient(135deg, #8b0000, #640000);
+}
+
+/* 牌組網格 */
+.hands-grid {
+    padding: 20px;
+    display: grid;
+    gap: 15px;
+}
+
+/* 牌組項目 */
+.hand-item {
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.hand-item:hover {
+    border-color: #3498db;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+    transform: translateY(-2px);
+}
+
+.hand-item.selected {
+    border-color: #3498db;
+    background: #f8fbff;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.25);
+}
+
+.hand-item.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #f8f9fa;
+}
+
+.hand-item.disabled:hover {
+    border-color: #e1e8ed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* 牌組內容 */
+.hand-content {
+    flex: 1;
+    padding-right: 15px;
+}
+
+.hand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.hand-header h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.hand-description {
+    color: #7f8c8d;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* 番數標籤 */
+.points-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: white;
+}
+
+.points-badge.green { background: #27ae60; }
+.points-badge.yellow { background: #f39c12; }
+.points-badge.orange { background: #e67e22; }
+.points-badge.red { background: #e74c3c; }
+.points-badge.dark-red { background: #8b0000; }
+
+/* 可重複標籤 */
+.repeat-badge {
+    background: #3498db;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+/* 加入按鈕 */
+.add-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #3498db;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.hand-item:hover .add-button {
+    background: #2980b9;
+    transform: scale(1.1);
+}
+
+.hand-item.disabled .add-button {
+    background: #bdc3c7;
+    transform: none;
+}
+
+.plus-icon {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* 選中數量顯示 */
+.selected-count {
+    position: absolute;
+    top: -8px;
+    right: 25px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* 計算器區域 */
+.calculator-section {
+    position: sticky;
+    top: 20px;
+}
+
+.calculator-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.calculator-header {
+    background: #2c3e50;
+    color: white;
+    padding: 20px 25px;
+    text-align: center;
+}
+
+.calculator-header h2 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.total-items {
+    color: #bdc3c7;
+    font-size: 0.9rem;
+}
+
+.calculator-content {
+    padding: 25px;
+}
+
+/* 空狀態 */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #7f8c8d;
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.empty-state small {
+    font-size: 0.9rem;
+    color: #95a5a6;
+}
+
+/* 已選牌組 */
+.selected-hands {
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.selected-hand-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #3498db;
+}
+
+.selected-hand-info {
+    flex: 1;
+}
+
+.selected-hand-name {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.selected-hand-points {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* 控制按鈕 */
+.hand-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.minus-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.minus-btn:hover {
+    background: #c0392b;
+    transform: scale(1.1);
+}
+
+.plus-btn {
+    background: #27ae60;
+    color: white;
+}
+
+.plus-btn:hover {
+    background: #229954;
+    transform: scale(1.1);
+}
+
+.remove-btn {
+    background: #95a5a6;
+    color: white;
+    margin-left: 4px;
+}
+
+.remove-btn:hover {
+    background: #7f8c8d;
+    transform: scale(1.1);
+}
+
+.count-display {
+    min-width: 25px;
+    text-align: center;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* 計算器底部 */
+.calculator-footer {
+    border-top: 2px solid #ecf0f1;
+    padding-top: 20px;
+}
+
+.total-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* 貓咪表情區域 */
+.total-with-cat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cat-container {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cat-face {
+    font-size: 3rem;
+    transition: all 0.5s ease;
+    transform-origin: center;
+    user-select: none;
+    cursor: default;
+}
+
+/* 貓咪動畫效果 */
+.cat-face.happy {
+    animation: none;
+}
+
+.cat-face.nervous {
+    animation: gentle-shake 2s ease-in-out infinite;
+}
+
+.cat-face.worried {
+    animation: worried-shake 1.5s ease-in-out infinite;
+}
+
+.cat-face.scared {
+    animation: scared-shake 1s ease-in-out infinite;
+}
+
+.cat-face.terrified {
+    animation: terrified-shake 0.8s ease-in-out infinite;
+}
+
+/* 貓咪震動動畫 */
+@keyframes gentle-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-1px) rotate(-1deg); }
+    75% { transform: translateX(1px) rotate(1deg); }
+}
+
+@keyframes worried-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    25% { transform: translateX(-2px) rotate(-2deg) scale(0.98); }
+    75% { transform: translateX(2px) rotate(2deg) scale(1.02); }
+}
+
+@keyframes scared-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    10% { transform: translateX(-3px) rotate(-3deg) scale(0.95); }
+    30% { transform: translateX(3px) rotate(2deg) scale(1.05); }
+    50% { transform: translateX(-2px) rotate(-2deg) scale(0.98); }
+    70% { transform: translateX(2px) rotate(3deg) scale(1.02); }
+}
+
+@keyframes terrified-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    10% { transform: translateX(-4px) rotate(-4deg) scale(0.9); }
+    20% { transform: translateX(4px) rotate(3deg) scale(1.1); }
+    30% { transform: translateX(-3px) rotate(-3deg) scale(0.95); }
+    40% { transform: translateX(3px) rotate(4deg) scale(1.05); }
+    50% { transform: translateX(-4px) rotate(-2deg) scale(0.92); }
+    60% { transform: translateX(4px) rotate(3deg) scale(1.08); }
+    70% { transform: translateX(-2px) rotate(-4deg) scale(0.96); }
+    80% { transform: translateX(2px) rotate(2deg) scale(1.04); }
+}
+
+/* 貓咪表情提示泡泡 */
+.cat-tooltip {
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.cat-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0,0,0,0.8);
+}
+
+.cat-container:hover .cat-tooltip {
+    opacity: 1;
+}
+
+.total-points {
+    font-size: 2rem;
+    color: #27ae60;
+    font-weight: 800;
+}
+
+/* 不同番數的總分顏色 */
+.total-points.green { color: #27ae60; }
+.total-points.yellow { color: #f39c12; }
+.total-points.orange { color: #e67e22; }
+.total-points.red { color: #e74c3c; }
+.total-points.dark-red { color: #8b0000; }
+
+.clear-button {
+    width: 100%;
+    padding: 12px;
+    background: #95a5a6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.clear-button:hover {
+    background: #7f8c8d;
+}
+
+/* 響應式設計 */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .calculator-section {
+        order: -1;
+        position: static;
+    }
+    
+    .calculator-card {
+        margin-bottom: 20px;
+    }
+    
+    .header h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 30px 15px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+    }
+    
+    .container {
+        padding: 0 15px 30px;
+        gap: 15px;
+    }
+    
+    .hands-grid {
+        padding: 15px;
+        gap: 12px;
+    }
+    
+    .hand-item {
+        padding: 15px;
+    }
+    
+    .hand-header {
+        gap: 8px;
+    }
+    
+    .hand-header h3 {
+        font-size: 1.1rem;
+    }
+    
+    .calculator-content {
+        padding: 20px;
+    }
+    
+    .selected-hands {
+        max-height: 250px;
+    }
+    
+    .total-with-cat {
+        gap: 10px;
+    }
+    
+    .cat-container {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .cat-face {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hand-item {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .hand-content {
+        padding-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .add-button {
+        align-self: center;
+    }
+    
+    .hand-header {
+        justify-content: center;
+    }
+    
+    .selected-hand-item {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .hand-controls {
+        justify-content: center;
+    }
+    
+    .total-with-cat {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .cat-face {
+        font-size: 2rem;
+    }
+}
+
+/* 滾動條樣式 */
+.selected-hands::-webkit-scrollbar {
+    width: 6px;
+}
+
+.selected-hands::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.selected-hands::-webkit-scrollbar-thumb {
+    background: #bdc3c7;
+    border-radius: 3px;
+}
+
+.selected-hands::-webkit-scrollbar-thumb:hover {
+    background: #95a5a6;
+}
+
+/* 動畫效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.selected-hand-item {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.add-button:active {
+    animation: pulse 0.2s ease;
+}
